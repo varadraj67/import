@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTrade Global | The Standard of International Trade</title>
+    <meta name="description" content="Global leaders in Import Export, Oil & Gas, Petrochemicals, and Agri Commodities.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#030712', // Ultra dark luxury
+                            800: '#0B132B',
+                            700: '#1C2541',
+                        },
+                        gold: {
+                            300: '#FDE08B',
+                            400: '#E8D08D',
+                            500: '#C5A059', // Primary Gold
+                            600: '#A38047',
+                            700: '#826035',
+                        },
+                        surface: {
+                            50: '#FCFCFD',
+                            100: '#F4F4F6',
+                            200: '#E5E5EA',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(197, 160, 89, 0.3)',
+                        'gold-glow-lg': '0 0 40px rgba(197, 160, 89, 0.4)',
+                        'premium': '0 20px 40px -10px rgba(3, 7, 18, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+    /* =========================================
+       BASE & SCROLLBAR
+       ========================================= */
+    body { background-color: #FCFCFD; color: #030712; }
+    
+    /* Custom scrollbar - Hidden on mobile, visible on desktop */
+    @media (min-width: 768px) {
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 0px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E8D08D; }
+    }
+    ::selection { background: #C5A059; color: #030712; }
+
+    /* =========================================
+       TYPOGRAPHY GRADIENTS
+       ========================================= */
+    .text-gradient-gold {
+        background: linear-gradient(135deg, #E8D08D 0%, #C5A059 40%, #A38047 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .text-gradient-silver {
+        background: linear-gradient(135deg, #FFFFFF 0%, #B0B0B0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* =========================================
+       GLASSMORPHISM UTILITIES
+       ========================================= */
+    .glass-nav {
+        background: rgba(252, 252, 253, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+    }
+    .glass-dark {
+        background: rgba(3, 7, 18, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(197, 160, 89, 0.2);
+    }
+    .glass-light {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(197, 160, 89, 0.1);
+    }
+
+    /* =========================================
+       COMPLEX GRADIENTS
+       ========================================= */
+    .bg-gradient-gold { background: linear-gradient(135deg, #A38047 0%, #C5A059 50%, #E8D08D 100%); }
+    .bg-gradient-navy { background: linear-gradient(180deg, #030712 0%, #0B132B 100%); }
+    .hero-overlay { background: linear-gradient(to right, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.7) 50%, rgba(3, 7, 18, 0.3) 100%); }
+    .card-overlay { background: linear-gradient(to top, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.4) 50%, transparent 100%); }
+
+    /* =========================================
+       ANIMATIONS (Responsive Adjusted)
+       ========================================= */
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee { 
+        display: flex; 
+        width: 200%; 
+        animation: marquee 30s linear infinite; 
+    }
+    
+    /* Adjust marquee speed for mobile screens */
+    @media (max-width: 768px) {
+        .animate-marquee { animation-duration: 20s; }
+    }
+    
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-delayed { animation: float 6s ease-in-out 3s infinite; }
+
+    @keyframes pulse-ring {
+        0% { transform: scale(0.8); opacity: 0.5; }
+        100% { transform: scale(2.5); opacity: 0; }
+    }
+    .pulse-circle::before {
+        content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+        background-color: #C5A059; border-radius: 50%; z-index: -1;
+        animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* =========================================
+       HOVER EFFECTS (Desktop Only / Fine Pointer)
+       ========================================= */
+    .img-zoom-wrapper { overflow: hidden; }
+    .img-zoom-target { transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    
+    .hover-lift { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; }
+    
+    .btn-premium {
+        position: relative; overflow: hidden; z-index: 1;
+        transition: all 0.4s ease;
+    }
+    .btn-premium::after {
+        content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+        background-color: #030712; z-index: -2;
+    }
+    .btn-premium::before {
+        content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 100%;
+        background: linear-gradient(135deg, #A38047 0%, #C5A059 50%, #E8D08D 100%);
+        transition: all 0.4s ease; z-index: -1;
+    }
+
+    /* Only apply hover effects if the device supports actual hovering (Desktop/Mouse) */
+    @media (hover: hover) and (pointer: fine) {
+        .group:hover .img-zoom-target { transform: scale(1.1); }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(197, 160, 89, 0.2); }
+        .btn-premium:hover::before { width: 100%; }
+        .btn-premium:hover { color: #030712 !important; border-color: #C5A059; }
+    }
+
+    /* =========================================
+       DETAIL LIST (Commodity Specs)
+       ========================================= */
+    /* Mobile/Tablet: Always show specs, because tap-to-hover is frustrating */
+    @media (max-width: 1024px) {
+        .commodity-specs { 
+            max-height: 500px; 
+            opacity: 1; 
+            margin-top: 1rem; 
+        }
+    }
+    
+    /* Desktop: Hide by default, expand on hover */
+    @media (min-width: 1025px) {
+        .commodity-specs { 
+            max-height: 0; 
+            opacity: 0; 
+            transition: all 0.5s ease; 
+            overflow: hidden; 
+        }
+        .group:hover .commodity-specs { 
+            max-height: 200px; 
+            opacity: 1; 
+            margin-top: 1rem; 
+        }
+    }
+
+    /* =========================================
+       ACCESSIBILITY
+       ========================================= */
+    /* Disable heavy animations for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .animate-marquee, .animate-float, .animate-float-delayed, .pulse-circle::before {
+            animation: none !important;
+        }
+        .img-zoom-target, .hover-lift, .commodity-specs, .btn-premium::before {
+            transition: none !important;
+        }
+    }
+</style>
+</head>
+<body class="antialiased font-sans">
+
+    <div class="bg-navy-900 border-b border-gold-500/30 text-gold-400 text-[11px] uppercase tracking-[0.2em] py-2 overflow-hidden relative z-[60]">
+        <div class="animate-marquee whitespace-nowrap flex items-center">
+            <div class="flex items-center gap-8 px-8">
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> BRENT CRUDE: $84.50/bbl</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> WTI CRUDE: $79.80/bbl</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> GOLD: $2,340.10/oz</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> COPPER: $4.50/lb</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> WHEAT: $610.25/bu</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> LNG (JKM): $10.45/MMBtu</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> SUGAR #11: 21.30 ¢/lb</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> ALUMINIUM: $2,540/mt</span>
+            </div>
+            <div class="flex items-center gap-8 px-8">
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> BRENT CRUDE: $84.50/bbl</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> WTI CRUDE: $79.80/bbl</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> GOLD: $2,340.10/oz</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> COPPER: $4.50/lb</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> WHEAT: $610.25/bu</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> LNG (JKM): $10.45/MMBtu</span>
+                <span><i class="fa-solid fa-caret-up text-green-500 mr-1"></i> SUGAR #11: 21.30 ¢/lb</span>
+                <span><i class="fa-solid fa-caret-down text-red-500 mr-1"></i> ALUMINIUM: $2,540/mt</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 top-8" id="navbar">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-24">
+                
+                <div class="flex items-center gap-4 cursor-pointer group">
+                    <div class="w-12 h-12 border-2 border-gold-500 flex items-center justify-center transform rotate-45 group-hover:rotate-180 transition-transform duration-700">
+                        <div class="w-5 h-5 bg-navy-900 transform -rotate-45 group-hover:bg-gold-500 transition-colors duration-300"></div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-serif font-bold text-3xl tracking-[0.2em] uppercase text-navy-900 leading-none">Aura<span class="text-gold-500">Trade</span></span>
+                        <span class="text-[9px] font-bold tracking-[0.3em] uppercase text-gray-500 mt-1">Global Corporation</span>
+                    </div>
+                </div>
+
+                <div class="hidden xl:flex space-x-12 items-center font-semibold text-xs tracking-widest uppercase">
+                    <div class="relative group cursor-pointer py-10">
+                        <span class="text-navy-900 hover:text-gold-500 transition duration-300 flex items-center gap-2">Company <i class="fa-solid fa-chevron-down text-[10px]"></i></span>
+                        <div class="absolute top-[100%] left-1/2 transform -translate-x-1/2 w-64 bg-white shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pt-4 pb-4">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-gold"></div>
+                            <a href="#about" class="block px-8 py-3 text-gray-600 hover:text-gold-500 hover:bg-surface-50 transition">Corporate Overview</a>
+                            <a href="#leadership" class="block px-8 py-3 text-gray-600 hover:text-gold-500 hover:bg-surface-50 transition">Board of Directors</a>
+                            <a href="#esg" class="block px-8 py-3 text-gray-600 hover:text-gold-500 hover:bg-surface-50 transition">ESG & Sustainability</a>
+                            <a href="#careers" class="block px-8 py-3 text-gray-600 hover:text-gold-500 hover:bg-surface-50 transition">Careers</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#expertise" class="text-navy-900 hover:text-gold-500 transition duration-300 py-10">Expertise</a>
+                    <a href="#commodities" class="text-navy-900 hover:text-gold-500 transition duration-300 py-10">Commodities Index</a>
+                    <a href="#global" class="text-navy-900 hover:text-gold-500 transition duration-300 py-10">Global Infrastructure</a>
+                    <a href="#compliance" class="text-navy-900 hover:text-gold-500 transition duration-300 py-10">Compliance</a>
+                    <a href="#news" class="text-navy-900 hover:text-gold-500 transition duration-300 py-10">Market Insights</a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-6">
+                    <div class="flex items-center gap-2 text-navy-900 font-bold text-xs cursor-pointer hover:text-gold-500 transition">
+                        <i class="fa-solid fa-globe"></i> EN
+                    </div>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <a href="#contact" class="border border-navy-900 text-navy-900 px-8 py-3.5 font-bold tracking-widest uppercase text-xs hover:bg-navy-900 hover:text-white transition-all duration-300 cursor-pointer">
+                        Client Portal
+                    </a>
+                    <a href="#contact" class="bg-gold-500 text-navy-900 px-8 py-3.5 font-bold tracking-widest uppercase text-xs hover:bg-navy-900 hover:text-gold-500 transition-all duration-300 shadow-gold-glow cursor-pointer">
+                        Partner With Us
+                    </a>
+                </div>
+                
+                <button class="xl:hidden text-navy-900 text-2xl">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen min-h-[900px] flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0 bg-navy-900">
+            <img src="Gemini_Generated_Image_adqlu8adqlu8adql.png" alt="Global Trade Hub" class="w-full h-full object-cover opacity-60 scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" />
+            <div class="absolute inset-0 hero-overlay"></div>
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTk3LCAxNjAsIDg5LCAwLjE1KSIvPjwvc3ZnPg==')] opacity-30"></div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="max-w-5xl" data-aos="fade-up" data-aos-duration="1200">
+                
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-px bg-gold-500"></div>
+                    <span class="text-gold-500 font-bold tracking-[0.3em] text-xs uppercase">Est. 1998 • Global Commodity Masters</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-white leading-[1.1] mb-8 drop-shadow-2xl">
+                    Architecting the <br>
+                    Future of <span class="text-gradient-gold italic pr-4">Global Trade</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-300 font-light mb-12 max-w-3xl leading-relaxed border-l-2 border-gold-500/50 pl-6">
+                    AuraTrade commands the intersection of strategic sourcing, financial engineering, and maritime logistics. We deliver high-volume commodities to Fortune 500 partners with absolute precision, mitigating risk in volatile international markets.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <a href="#commodities" class="w-full sm:w-auto bg-gradient-gold text-navy-900 px-12 py-5 font-bold tracking-widest uppercase text-sm shadow-gold-glow-lg hover:scale-105 transition-transform duration-300 text-center">
+                        Explore Commodities
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto glass-dark text-white border border-gold-500/30 px-12 py-5 font-bold tracking-widest uppercase text-sm hover:bg-gold-500 hover:text-navy-900 transition-all duration-300 text-center">
+                        Request Corporate Briefing
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20">
+            <span class="text-gold-500 text-[10px] uppercase tracking-[0.3em] font-bold mb-3">Scroll to Discover</span>
+            <div class="w-px h-16 bg-white/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-gold-500 animate-[translateY_2s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-navy-900 border-y border-gold-500/20 py-12 relative z-20 -mt-1 shadow-2xl">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-gold-500/10 text-center">
+                <div data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-4xl lg:text-5xl font-serif font-bold text-white mb-2">$14.2B+</div>
+                    <div class="text-gold-500 text-xs font-bold uppercase tracking-widest">Annual Trade Volume</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl lg:text-5xl font-serif font-bold text-white mb-2">54</div>
+                    <div class="text-gold-500 text-xs font-bold uppercase tracking-widest">Countries Reached</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl lg:text-5xl font-serif font-bold text-white mb-2">2M+</div>
+                    <div class="text-gold-500 text-xs font-bold uppercase tracking-widest">Metric Tons Delivered</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl lg:text-5xl font-serif font-bold text-white mb-2">120+</div>
+                    <div class="text-gold-500 text-xs font-bold uppercase tracking-widest">Active Vessel Charters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 bg-surface-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-surface-100 transform skew-x-12 translate-x-32 z-0"></div>
+        
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <div class="lg:col-span-5 relative" data-aos="fade-right">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 border-t-2 border-l-2 border-gold-500 z-0"></div>
+                    <div class="absolute -bottom-10 -right-10 w-32 h-32 border-b-2 border-r-2 border-gold-500 z-0"></div>
+                    <img src="Gemini_Generated_Image_adqlu8adqlu8adql.png" alt="Corporate Building" class="relative z-10 w-full h-auto object-cover shadow-premium filter grayscale hover:grayscale-0 transition duration-700">
+                    <div class="absolute -right-12 top-1/4 glass-light p-6 shadow-xl z-20 animate-float hidden md:block border-l-4 border-l-gold-500">
+                        <i class="fa-solid fa-shield-halved text-3xl text-gold-500 mb-2"></i>
+                        <h4 class="font-bold text-navy-900">Triple-A Rated</h4>
+                        <p class="text-xs text-gray-500">Financial Security</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 lg:pl-16" data-aos="fade-left">
+                    <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">Corporate Overview</h2>
+                    <h3 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-navy-900 mb-8 leading-tight">Redefining the <br>Geometry of Trade</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8 font-light">
+                        Founded on the principles of integrity and scale, AuraTrade has evolved into a premier multinational trading conglomerate. We do not merely act as intermediaries; we are principal stakeholders in the global supply chain. 
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-12 font-light">
+                        By integrating deep market intelligence with robust financial infrastructure and physical logistics, we provide our partners with unmatched stability in volatile markets. From petrochemicals in the Gulf to agri-commodities in South America, our reach is absolute.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-900 flex items-center justify-center rounded-none flex-shrink-0 text-gold-500">
+                                <i class="fa-solid fa-scale-balanced text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 uppercase tracking-wide text-sm mb-1">Ethical Sourcing</h4>
+                                <p class="text-gray-500 text-sm">Strict adherence to international ESG frameworks.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-900 flex items-center justify-center rounded-none flex-shrink-0 text-gold-500">
+                                <i class="fa-solid fa-vault text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 uppercase tracking-wide text-sm mb-1">Capital Strength</h4>
+                                <p class="text-gray-500 text-sm">Robust liquidity to handle multi-million dollar LC transactions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#leadership" class="inline-flex items-center gap-3 text-navy-900 font-bold uppercase tracking-widest text-sm hover:text-gold-500 transition border-b border-navy-900 hover:border-gold-500 pb-1">
+                        Meet Our Leadership <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="py-32 bg-white">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">Core Competencies</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold text-navy-900">End-to-End Enterprise Solutions</h3>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="p-10 border border-gray-100 hover:border-gold-500 bg-surface-50 hover-lift group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-20 h-20 bg-white border border-gray-200 flex items-center justify-center mb-8 group-hover:bg-navy-900 group-hover:border-navy-900 transition-colors duration-300">
+                        <i class="fa-solid fa-earth-americas text-3xl text-gold-500"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-navy-900 mb-4">Global Sourcing</h4>
+                    <p class="text-gray-500 font-light leading-relaxed mb-6 text-sm">Direct procurement from origin points. We bypass intermediaries to ensure quality control, provenance tracking, and superior margin optimization.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-gold-500 group-hover:text-navy-900 transition-colors">Learn More &rarr;</a>
+                </div>
+                <div class="p-10 border border-gray-100 hover:border-gold-500 bg-surface-50 hover-lift group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-white border border-gray-200 flex items-center justify-center mb-8 group-hover:bg-navy-900 group-hover:border-navy-900 transition-colors duration-300">
+                        <i class="fa-solid fa-ship text-3xl text-gold-500"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-navy-900 mb-4">Maritime Logistics</h4>
+                    <p class="text-gray-500 font-light leading-relaxed mb-6 text-sm">In-house vessel chartering (FOB/CIF). We manage breakbulk, RoRo, and containerized freight with real-time satellite tracking.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-gold-500 group-hover:text-navy-900 transition-colors">Learn More &rarr;</a>
+                </div>
+                <div class="p-10 border border-gray-100 hover:border-gold-500 bg-surface-50 hover-lift group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-white border border-gray-200 flex items-center justify-center mb-8 group-hover:bg-navy-900 group-hover:border-navy-900 transition-colors duration-300">
+                        <i class="fa-solid fa-file-invoice-dollar text-3xl text-gold-500"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-navy-900 mb-4">Trade Finance</h4>
+                    <p class="text-gray-500 font-light leading-relaxed mb-6 text-sm">Sophisticated financial instruments including DLCs, SBLCs, and open account structuring backed by top-tier global banking institutions.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-gold-500 group-hover:text-navy-900 transition-colors">Learn More &rarr;</a>
+                </div>
+                <div class="p-10 border border-gray-100 hover:border-gold-500 bg-surface-50 hover-lift group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-white border border-gray-200 flex items-center justify-center mb-8 group-hover:bg-navy-900 group-hover:border-navy-900 transition-colors duration-300">
+                        <i class="fa-solid fa-chart-line text-3xl text-gold-500"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-navy-900 mb-4">Risk Hedging</h4>
+                    <p class="text-gray-500 font-light leading-relaxed mb-6 text-sm">Advanced derivative strategies to protect against currency fluctuations, geopolitical instability, and commodity price volatility.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-gold-500 group-hover:text-navy-900 transition-colors">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="commodities" class="py-32 bg-navy-900 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+        
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20" data-aos="fade-up">
+                <div>
+                    <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">Commodity Index</h2>
+                    <h3 class="text-4xl md:text-6xl font-serif font-bold text-white">Physical Markets Matrix</h3>
+                </div>
+                <a href="#" class="hidden md:inline-block border border-gold-500 text-gold-500 px-8 py-3 font-bold tracking-widest uppercase text-xs hover:bg-gold-500 hover:text-navy-900 transition-colors">Download Catalog (PDF)</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-1">
+                
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1629540946404-ebe133e99f49?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y3J1ZGUlMjBvaWx8ZW58MHx8MHx8fDA%3D" alt="Crude Oil" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute inset-0 border border-gold-500/0 group-hover:border-gold-500/50 transition-colors duration-500 z-10"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Energy Sector</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Crude Oil</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Types:</strong> Brent, WTI, Dubai/Oman</li>
+                                <li><strong class="text-white font-medium">Origin:</strong> Middle East, US, Africa</li>
+                                <li><strong class="text-white font-medium">Incoterms:</strong> FOB, CIF</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="50">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Diesel EN590" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Energy Sector</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Diesel EN590</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Spec:</strong> 10ppm / 50ppm</li>
+                                <li><strong class="text-white font-medium">Volume:</strong> 50k - 200k MT/Month</li>
+                                <li><strong class="text-white font-medium">Delivery:</strong> Global Ports</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Jet A1" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Aviation Fuel</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Jet A1 Fuel</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Grade:</strong> Aviation Standard</li>
+                                <li><strong class="text-white font-medium">Supply:</strong> Spot & Contract</li>
+                                <li><strong class="text-white font-medium">Logistics:</strong> Pipeline, Vessel</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="150">
+                    <img src="https://plus.unsplash.com/premium_photo-1661962719862-4b8f0aee3a15?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bHBnfGVufDB8fDB8fHww">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Energy Sector</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">LNG / LPG</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Origin:</strong> Qatar, US, Australia</li>
+                                <li><strong class="text-white font-medium">Contracts:</strong> Long-term SPAs</li>
+                                <li><strong class="text-white font-medium">Shipping:</strong> Specialized Carriers</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://plus.unsplash.com/premium_photo-1733306459429-072d73ef6e93?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cG9seW1lcnN8ZW58MHx8MHx8fDA%3D">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Petrochemicals</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Polymers</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Types:</strong> PE, PP, PVC, PET</li>
+                                <li><strong class="text-white font-medium">Format:</strong> Granules, Pellets</li>
+                                <li><strong class="text-white font-medium">Use:</strong> Manufacturing, Packaging</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="50">
+                    <img src="https://media.istockphoto.com/id/183293386/photo/a-hand-sifting-through-a-pile-of-clear-plastic-resin-pellets.webp?a=1&b=1&s=612x612&w=0&k=20&c=k_VtwsR9QWTRM_X51ONRIM2N9TV2A_0FeHouYxDjBMk=">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Chemicals</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Methanol & Urea</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Purity:</strong> 99.85% Min</li>
+                                <li><strong class="text-white font-medium">Application:</strong> Industrial, Fertilizers</li>
+                                <li><strong class="text-white font-medium">Packaging:</strong> Bulk, ISO Tanks</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1558350315-8aa00e8e4590?auto=format&fit=crop&w=800&q=80" alt="Copper Cathodes" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Base Metals</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Copper Cathodes</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Purity:</strong> 99.99% (LME Grade A)</li>
+                                <li><strong class="text-white font-medium">Origin:</strong> Africa, South America</li>
+                                <li><strong class="text-white font-medium">Format:</strong> Palletized Sheets</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="150">
+                    <img src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=800&q=80" alt="Aluminium" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Base Metals</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Aluminium Ingots</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Grade:</strong> A7 / A8 (99.7%)</li>
+                                <li><strong class="text-white font-medium">Format:</strong> 25kg Ingots, Sows</li>
+                                <li><strong class="text-white font-medium">Market:</strong> LME Registered</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e8ac?auto=format&fit=crop&w=800&q=80" alt="Rice" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Agri Commodities</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Premium Rice</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Types:</strong> Basmati, Non-Basmati, Broken</li>
+                                <li><strong class="text-white font-medium">Origin:</strong> India, Thailand, Vietnam</li>
+                                <li><strong class="text-white font-medium">Pack:</strong> 50kg PP Bags / Bulk</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="50">
+                    <img src="https://images.unsplash.com/photo-1581454530062-8406f8664177?auto=format&fit=crop&w=800&q=80" alt="Sugar" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Agri Commodities</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">ICUMSA 45 Sugar</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Grade:</strong> Refined White (ICUMSA 45)</li>
+                                <li><strong class="text-white font-medium">Origin:</strong> Brazil</li>
+                                <li><strong class="text-white font-medium">Volume:</strong> 12,500 MT Min Order</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80" alt="Wheat" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Agri Commodities</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Milling Wheat</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">Protein:</strong> 11.5% - 12.5%</li>
+                                <li><strong class="text-white font-medium">Moisture:</strong> 14% Max</li>
+                                <li><strong class="text-white font-medium">Delivery:</strong> Bulk Vessel</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="group relative h-96 img-zoom-wrapper bg-black" data-aos="fade-up" data-aos-delay="150">
+                    <img src="https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=800&q=80" alt="Coal" class="absolute inset-0 w-full h-full object-cover opacity-50 img-zoom-target mix-blend-luminosity group-hover:mix-blend-normal group-hover:opacity-70 transition-all duration-700">
+                    <div class="absolute inset-0 card-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20 flex flex-col justify-end h-full">
+                        <span class="text-gold-500 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Bulk Minerals</span>
+                        <h4 class="text-3xl font-serif text-white mb-2">Thermal Coal</h4>
+                        <div class="commodity-specs">
+                            <ul class="text-gray-300 text-sm space-y-2 mb-4 font-light">
+                                <li><strong class="text-white font-medium">CV (NAR):</strong> 4200 - 6000 kcal/kg</li>
+                                <li><strong class="text-white font-medium">Origin:</strong> Indonesia, Australia, South Africa</li>
+                                <li><strong class="text-white font-medium">Use:</strong> Power Generation</li>
+                            </ul>
+                            <button class="text-gold-500 text-xs font-bold tracking-widest uppercase hover:text-white transition">Request Specs <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div> -->
+
+            </div>
+            
+            <div class="text-center mt-16" data-aos="fade-up">
+                <button class="btn-premium border border-gold-500 text-gold-500 px-12 py-4 font-bold tracking-widest uppercase text-sm">
+                    View Full Commodity Index
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="global" class="py-32 bg-surface-100 relative overflow-hidden">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">Global Reach</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold text-navy-900">Strategic Infrastructure</h3>
+                <p class="max-w-2xl mx-auto text-gray-600 mt-6 font-light">Operating through major global chokepoints and financial capitals, ensuring uninterrupted flow of commodities across 5 continents.</p>
+            </div>
+
+            <div class="relative w-full h-[600px] bg-navy-900 rounded-sm shadow-2xl overflow-hidden border border-gold-500/20" data-aos="zoom-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World Map" class="absolute inset-0 w-full h-full object-cover opacity-20 filter invert sepia hue-rotate-[180deg] saturate-[2]">
+                
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+                <div class="absolute top-[25%] left-[48%] group">
+                    <div class="w-3 h-3 bg-gold-500 rounded-full relative pulse-circle shadow-gold-glow cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        London (HQ & Finance)
+                    </div>
+                </div>
+                <div class="absolute top-[35%] left-[20%] group">
+                    <div class="w-3 h-3 bg-gold-500 rounded-full relative pulse-circle shadow-gold-glow cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        Houston (Energy Hub)
+                    </div>
+                </div>
+                <div class="absolute top-[40%] left-[62%] group">
+                    <div class="w-4 h-4 bg-gold-500 rounded-full relative pulse-circle shadow-gold-glow cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        Dubai (MENA Operations)
+                    </div>
+                </div>
+                <div class="absolute top-[55%] left-[78%] group">
+                    <div class="w-4 h-4 bg-gold-500 rounded-full relative pulse-circle shadow-gold-glow cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        Singapore (APAC Hub)
+                    </div>
+                </div>
+                <div class="absolute top-[23%] left-[50%] group">
+                    <div class="w-2 h-2 bg-white rounded-full relative cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        Rotterdam (Logistics)
+                    </div>
+                </div>
+                <div class="absolute top-[70%] left-[30%] group">
+                    <div class="w-2 h-2 bg-white rounded-full relative cursor-pointer"></div>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-sm text-xs font-bold text-navy-900 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30">
+                        São Paulo (Agri Hub)
+                    </div>
+                </div>
+
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 10;">
+                    <path d="M 20% 35% Q 35% 20% 48% 25%" fill="transparent" stroke="rgba(197, 160, 89, 0.4)" stroke-width="1" stroke-dasharray="4,4" class="animate-[dash_20s_linear_infinite]" />
+                    <path d="M 48% 25% Q 55% 40% 62% 40%" fill="transparent" stroke="rgba(197, 160, 89, 0.4)" stroke-width="1" stroke-dasharray="4,4" class="animate-[dash_20s_linear_infinite]" />
+                    <path d="M 62% 40% Q 70% 60% 78% 55%" fill="transparent" stroke="rgba(197, 160, 89, 0.4)" stroke-width="1" stroke-dasharray="4,4" class="animate-[dash_20s_linear_infinite]" />
+                </svg>
+                <style>
+                    @keyframes dash { to { stroke-dashoffset: -100; } }
+                </style>
+
+                <div class="absolute bottom-8 left-8 glass-dark p-6 w-72 hidden md:block">
+                    <h5 class="text-gold-500 font-bold uppercase tracking-widest text-xs mb-4 border-b border-gold-500/30 pb-2">Operational Matrix</h5>
+                    <ul class="space-y-3 text-white text-sm font-light">
+                        <li class="flex justify-between"><span>Vessels in Transit:</span> <span class="font-bold text-gold-500">42</span></li>
+                        <li class="flex justify-between"><span>Active Ports:</span> <span class="font-bold text-gold-500">86</span></li>
+                        <li class="flex justify-between"><span>Customs Hubs:</span> <span class="font-bold text-gold-500">12</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership" class="py-32 bg-white relative">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5" data-aos="fade-right">
+                    <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">Governance</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif font-bold text-navy-900 mb-8">Guided by Vision, Grounded by Experience</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 font-light">
+                        The AuraTrade Board of Directors comprises veterans from global finance, maritime law, and international commodity markets. Their collective expertise ensures our operations are not only profitable but ethically sound and resilient to macroeconomic shocks.
+                    </p>
+                    <div class="border-l-4 border-gold-500 pl-6 py-2 mb-8 bg-surface-50">
+                        <p class="text-navy-900 font-serif font-bold text-xl italic mb-2">"We measure our success not just by volume, but by the trust we cultivate across borders."</p>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gray-500">— Jonathan Sterling, Chairman</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7" data-aos="fade-left">
+                    <div class="grid grid-cols-2 gap-4 md:gap-8">
+                        <div class="group relative overflow-hidden bg-navy-900 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Chairman" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105">
+                            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-navy-900 to-transparent">
+                                <h4 class="text-white font-serif font-bold text-xl">Jonathan Sterling</h4>
+                                <p class="text-gold-500 text-xs font-bold uppercase tracking-widest">Chairman & CEO</p>
+                            </div>
+                        </div>
+                        <!-- <div class="group relative overflow-hidden bg-navy-900 aspect-[3/4] mt-12">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="CFO" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105"> 
+                            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-navy-900 to-transparent">
+                                <h4 class="text-white font-serif font-bold text-xl">Elena Rostova</h4>
+                                <p class="text-gold-500 text-xs font-bold uppercase tracking-widest">Chief Financial Officer</p>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="esg" class="py-32 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1500&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/90 to-transparent"></div>
+        
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="max-w-3xl" data-aos="fade-up">
+                <h2 class="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">ESG Framework</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold mb-8">Trading for a Sustainable Future</h3>
+                <p class="text-gray-300 text-lg leading-relaxed mb-10 font-light">
+                    AuraTrade recognizes that long-term profitability is inextricably linked to environmental stewardship and social responsibility. We are committing $500M over the next decade to decarbonize our maritime logistics and invest in green transition commodities.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6 glass-dark p-6">
+                        <div class="w-12 h-12 rounded-full border border-gold-500 flex items-center justify-center text-gold-500 text-xl flex-shrink-0"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Net-Zero Shipping by 2040</h4>
+                            <p class="text-sm text-gray-400 mt-1">Transitioning our charter fleet to dual-fuel and LNG/Methanol propulsion systems.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 glass-dark p-6">
+                        <div class="w-12 h-12 rounded-full border border-gold-500 flex items-center justify-center text-gold-500 text-xl flex-shrink-0"><i class="fa-solid fa-hands-holding-child"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Ethical Mine-to-Market</h4>
+                            <p class="text-sm text-gray-400 mt-1">100% blockchain-verified provenance to ensure conflict-free mineral sourcing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compliance" class="py-24 bg-surface-50 border-b border-gray-200">
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h3 class="text-3xl font-serif font-bold text-navy-900 mb-4">Global Accreditations & Compliance</h3>
+                <p class="text-gray-500 max-w-2xl mx-auto text-sm">Operating strictly within the legal frameworks of the WTO, ICC, and local jurisdictional mandates.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="0">
+                    <i class="fa-solid fa-award text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">ISO 9001:2015</span>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="50">
+                    <i class="fa-solid fa-scale-balanced text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">AEO Certified</span>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fa-solid fa-shield-cat text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">KYC / AML Compliant</span>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="150">
+                    <i class="fa-solid fa-file-contract text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">ICC Incoterms</span>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fa-solid fa-building-columns text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">UCP 600 Bank</span>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 hover:border-gold-500 hover:shadow-gold-glow transition-all text-center group" data-aos="zoom-in" data-aos-delay="250">
+                    <i class="fa-solid fa-globe text-4xl text-gray-300 group-hover:text-gold-500 transition-colors mb-4 block"></i>
+                    <span class="font-bold text-navy-900 text-xs uppercase tracking-widest">WTO Registered</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 bg-navy-900">
+        <div class="absolute inset-0 bg-gradient-gold opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10" data-aos="fade-up">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Elevate Your Supply Chain</h2>
+            <p class="text-gray-300 text-lg font-light mb-10">Join exclusive Fortune 500 partners who rely on AuraTrade for market-making volume and impenetrable logistics.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+                <button class="btn-premium border border-gold-500 text-gold-500 px-10 py-4 font-bold tracking-widest uppercase text-sm">
+                    Open Corporate Account
+                </button>
+                <button class="bg-white text-navy-900 px-10 py-4 font-bold tracking-widest uppercase text-sm hover:bg-gray-100 transition">
+                    Speak to a Broker
+                </button>
+            </div>
+
+            <div class="glass-dark p-8 border border-gold-500/30">
+                <h4 class="text-white font-bold mb-2 uppercase tracking-widest text-sm">Aura Intelligence Report</h4>
+                <p class="text-gray-400 text-sm mb-6">Subscribe to our weekly brief on commodity pricing and tariff shifts.</p>
+                <form class="flex flex-col sm:flex-row gap-0 max-w-2xl mx-auto">
+                    <input type="email" placeholder="Enter corporate email address" class="w-full bg-white/5 border border-white/20 text-white px-6 py-4 focus:outline-none focus:border-gold-500 transition-colors">
+                    <button type="submit" class="bg-gold-500 text-navy-900 px-8 py-4 font-bold uppercase tracking-widest hover:bg-white transition-colors whitespace-nowrap">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-[#010205] text-gray-400 pt-32 pb-12 border-t border-gold-500/20 relative">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500/50 to-transparent"></div>
+        
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 mb-20">
+                
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 border border-gold-500 flex items-center justify-center transform rotate-45">
+                            <div class="w-4 h-4 bg-white transform -rotate-45"></div>
+                        </div>
+                        <span class="font-serif font-bold text-3xl tracking-[0.2em] uppercase text-white">Aura<span class="text-gold-500">Trade</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-8 font-light text-gray-500">
+                        AuraTrade Global Corporation is a premier multinational trading house, architecting the future of physical commodity supply chains through rigorous compliance, robust financial structuring, and elite maritime logistics.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 border border-white/10 rounded-none flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition duration-300"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/10 rounded-none flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition duration-300"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/10 rounded-none flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition duration-300"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-serif font-bold mb-8 uppercase tracking-widest text-sm border-b border-white/10 pb-4 inline-block">Divisions</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Energy & Oil</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Petrochemicals</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Base Metals</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Soft Commodities</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Aura Finance LC</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-serif font-bold mb-8 uppercase tracking-widest text-sm border-b border-white/10 pb-4 inline-block">Corporate</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Investor Relations</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Board of Directors</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> ESG Reporting</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Careers</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-gold-500"></i> Media Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <h4 class="text-white font-serif font-bold mb-8 uppercase tracking-widest text-sm border-b border-white/10 pb-4 inline-block">Global Headquarters</h4>
+                    <ul class="space-y-6 text-sm font-light">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot text-gold-500 mt-1 text-lg"></i>
+                            <div>
+                                <strong class="text-white block mb-1">AuraTrade Tower, Level 45</strong>
+                                Canary Wharf, Financial District<br>London, E14 5AB, United Kingdom
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fa-solid fa-phone text-gold-500 text-lg"></i>
+                            <span class="text-white font-medium">+44 20 7946 0958</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fa-brands fa-whatsapp text-gold-500 text-xl"></i>
+                            <div>
+                                <span class="text-white font-medium block">+44 7700 900077</span>
+                                <span class="text-[10px] uppercase tracking-widest text-gold-500">24/7 Trading Desk</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fa-solid fa-envelope text-gold-500 text-lg"></i>
+                            <a href="mailto:corporate@auratrade.global" class="hover:text-white transition">corporate@auratrade.global</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-600">
+                <p>&copy; 2026 AuraTrade Global Corporation. All Rights Reserved.</p>
+                <div class="flex flex-wrap justify-center gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Trade</a>
+                    <a href="#" class="hover:text-white transition">KYC/AML Policy</a>
+                    <a href="#" class="hover:text-white transition">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-8 right-8 z-[100] font-sans group">
+        <div class="absolute bottom-24 right-0 w-[350px] lg:w-[400px] bg-white shadow-premium border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform translate-y-8 group-hover:translate-y-0 flex flex-col z-[101]">
+            <div class="bg-navy-900 p-6 flex justify-between items-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500 rounded-full blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="flex items-center gap-4 relative z-10">
+                    <div class="relative">
+                        <div class="w-12 h-12 rounded-none border border-gold-500 flex items-center justify-center bg-white/5 backdrop-blur-sm">
+                            <i class="fa-solid fa-robot text-gold-500 text-xl"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-navy-900 rounded-full animate-pulse"></div>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-white block text-lg tracking-wide">Aura Intel</span>
+                        <span class="text-gold-500 text-[10px] uppercase tracking-widest font-bold">Secure Connection</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="h-80 bg-surface-50 p-6 flex flex-col gap-5 overflow-y-auto custom-scrollbar">
+                <div class="text-center text-[10px] text-gray-400 uppercase tracking-widest mb-2 flex items-center justify-center gap-2">
+                    <div class="w-8 h-px bg-gray-200"></div> System Active <div class="w-8 h-px bg-gray-200"></div>
+                </div>
+                
+                <div class="flex gap-3 max-w-[85%]">
+                    <div class="w-6 h-6 rounded-none bg-navy-900 flex-shrink-0 flex items-center justify-center mt-1">
+                        <i class="fa-solid fa-a text-white text-[10px]"></i>
+                    </div>
+                    <div class="bg-white border border-gray-100 text-navy-900 p-4 text-sm shadow-sm leading-relaxed rounded-tr-xl rounded-b-xl">
+                        Welcome to AuraTrade Corporate Services. Are you inquiring about <strong>Commodity Procurement</strong>, <strong>Trade Finance</strong>, or <strong>Vessel Chartering</strong>?
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pl-9">
+                    <button class="text-left bg-white border border-gold-500/30 text-navy-900 text-xs py-2 px-4 hover:bg-gold-500 hover:text-white transition-colors rounded-r-lg rounded-bl-lg w-max">
+                        Request Quote (CIF/FOB)
+                    </button>
+                    <button class="text-left bg-white border border-gold-500/30 text-navy-900 text-xs py-2 px-4 hover:bg-gold-500 hover:text-white transition-colors rounded-r-lg rounded-bl-lg w-max">
+                        Speak to a Broker
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-4 bg-white border-t border-gray-100">
+                <div class="flex items-center gap-2 border border-gray-200 bg-surface-50 p-1 focus-within:border-gold-500 transition-colors">
+                    <input type="text" placeholder="Type inquiry..." class="w-full bg-transparent border-none px-3 py-2 text-sm focus:outline-none text-navy-900 placeholder-gray-400">
+                    <button class="bg-navy-900 text-gold-500 w-10 h-10 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors flex-shrink-0">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+                <div class="text-center mt-2">
+                    <span class="text-[9px] text-gray-400 uppercase tracking-widest"><i class="fa-solid fa-lock mr-1"></i> End-to-End Encrypted</span>
+                </div>
+            </div>
+        </div>
+        
+        <button class="w-[72px] h-[72px] bg-navy-900 text-gold-500 shadow-premium flex items-center justify-center text-3xl hover:scale-110 transition-transform duration-500 border-2 border-gold-500/50 relative z-[102] rounded-none">
+            <i class="fa-solid fa-headset"></i>
+            <span class="absolute -top-2 -right-2 flex h-5 w-5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-5 w-5 bg-gold-500 border-2 border-navy-900"></span>
+            </span>
+        </button>
+    </div>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-premium');
+                navbar.classList.remove('top-8');
+                navbar.classList.add('top-0');
+            } else {
+                navbar.classList.remove('shadow-premium');
+                navbar.classList.add('top-8');
+                navbar.classList.remove('top-0');
+            }
+        });
+    </script>
+</body>
+</html>
